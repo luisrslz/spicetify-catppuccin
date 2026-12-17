@@ -1,12 +1,4 @@
-// Spotify only knows dark themes and puts hard-coded black overlays on top of
-// many backgrounds. Derive them from the lightness of the color scheme instead:
-// dark schemes keep Spotify's black, light ones get a white overlay.
 :root {
-  --ctp-overlay: oklch(from var(--spice-main) clamp(0, (l - 0.5) * 1000, 1) 0 0 / calc(0.6 + 0.25 * clamp(0, (l - 0.5) * 1000, 1)));
-  --ctp-header-overlay-start: oklch(from var(--spice-main) clamp(0, (l - 0.5) * 1000, 1) 0 0 / calc(0.7 * clamp(0, (l - 0.5) * 1000, 1)));
-  --ctp-header-overlay-end: oklch(from var(--spice-main) clamp(0, (l - 0.5) * 1000, 1) 0 0 / calc(0.5 + 0.35 * clamp(0, (l - 0.5) * 1000, 1)));
-  // Only visible on light schemes
-  --ctp-veil: oklch(from var(--spice-main) 1 0 0 / calc(0.75 * clamp(0, (l - 0.5) * 1000, 1)));
   --ctp-shadow: oklch(from var(--spice-main) 0 0 0 / calc(0.5 - 0.35 * clamp(0, (l - 0.5) * 1000, 1)));
   // Text on photos and saturated cards: dark text colors are lightened
   --ctp-on-media: oklch(from var(--spice-text) max(l, clamp(0, (0.66 - l) * 1000, 0.95)) c h);
@@ -14,32 +6,12 @@
   --entity-image-box-shadow: 0 4px 60px var(--ctp-shadow);
 }
 
+// Flat pages without color gradients
 :root .main-home-homeHeader,
-:root .main-actionBarBackground-background {
-  background-image: linear-gradient(var(--ctp-overlay) 0%, var(--background-base) 100%), var(--background-noise);
-}
-
-:root .main-entityHeader-overlay {
-  background: linear-gradient(var(--ctp-header-overlay-start) 0%, var(--ctp-header-overlay-end) 100%), var(--background-noise);
-}
-
-// Headers without an overlay element, e.g. on album pages
-:root .main-entityHeader-backgroundColor:not(.main-entityHeader-overlay):not(:has(+ .main-entityHeader-overlay))::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--ctp-veil);
-}
-
-:root .playlist-playlist-actionBarBackground-background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--ctp-veil), transparent);
-}
-
-:root .main-topBar-overlay {
-  background-color: var(--ctp-overlay);
+:root .main-actionBarBackground-background,
+:root .main-entityHeader-backgroundColor,
+:root .playlist-playlist-actionBarBackground-background {
+  display: none;
 }
 
 :root .main-entityHeader-shadow {
