@@ -2,7 +2,7 @@
   {
     "name": "Catppuccin (Unofficial)",
     "description": "Unofficial fork of the Catppuccin theme with fixes for current Spotify versions",
-    "preview": "assets/catppuccin-mocha.webp",
+    "preview": "assets/marketplace.webp",
     "readme": "README.md",
     "usercss": "catppuccin/user.css",
     "schemes": "catppuccin/color.ini",
