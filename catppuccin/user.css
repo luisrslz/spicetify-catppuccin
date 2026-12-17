@@ -246,8 +246,7 @@
   --carousel-end-chevron-gradient: var(--spice-main);
 }
 
-:root .encore-dark-theme .encore-inverted-light-set,
-:root.encore-dark-theme .encore-inverted-light-set {
+:root .encore-dark-theme .encore-inverted-light-set, :root.encore-dark-theme .encore-inverted-light-set {
   --background-highlight: color-mix(in srgb, var(--background-base) 85%, var(--spice-main)) !important;
   --background-press: color-mix(in srgb, var(--background-base) 70%, var(--spice-main)) !important;
 }
