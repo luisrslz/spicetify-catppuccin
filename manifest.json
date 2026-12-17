@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Catppuccin (Unofficial)",
+    "description": "Unofficial fork of the Catppuccin theme with fixes for current Spotify versions",
+    "preview": "assets/catppuccin-mocha.webp",
+    "readme": "README.md",
+    "usercss": "catppuccin/user.css",
+    "schemes": "catppuccin/color.ini",
+    "include": [
+      "https://raw.githubusercontent.com/luisrslz/spicetify-catppuccin/main/catppuccin/theme.js"
+    ],
+    "authors": [
+      { "name": "luisrslz", "url": "https://github.com/luisrslz" },
+      { "name": "Catppuccin Org (original)", "url": "https://github.com/catppuccin" }
+    ],
+    "tags": ["catppuccin", "unofficial"]
+  }
+]

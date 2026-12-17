@@ -1,0 +1,60 @@
+:root .Root__top-bar header,
+:root .main-topBar-container {
+  // Normalize button hover effect
+  button:not(.x-searchInput-searchInputClearButton),
+  .main-topBar-button {
+    color: var(--spice-subtext) !important;
+    background-color: var(--spice-main-elevated) !important;
+  }
+
+  .Svg-img-24-icon.home-active-icon {
+    color: var(--spice-player);
+  }
+
+  // Search bar
+  .x-searchInput-searchInputInput {
+    background-color: var(--spice-overlay0);
+    color: var(--spice-subtext) !important;
+
+    &::placeholder {
+      color: rgba(var(--spice-rgb-subtext), 0.3);
+    }
+  }
+
+  .main-entityHeader-withBackgroundImage {
+    background-color: rgba(var(--spice-rgb-player), 0.2);
+  }
+}
+
+:root .Root__top-bar header,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) {
+  background-color: var(--spice-main) !important;
+}
+
+:root .Root__top-bar header .main-topBar-background,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-background {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+}
+
+:root .Root__top-bar header .main-topBar-overlay,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-overlay {
+  background-color: var(--spice-main) !important;
+}
+
+:root .main-topBar-container,
+:root .main-topBar-container .main-topBar-background,
+:root .main-topBar-container .main-topBar-overlay,
+:root .main-topBar-container .main-topBar-topbarContent,
+:root .main-topBar-container .main-entityHeader-topbarContent {
+  transition: none !important;
+}
+
+:root .main-home-filterChipsSection {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+
+  &::after {
+    background-color: var(--spice-main) !important;
+  }
+}
