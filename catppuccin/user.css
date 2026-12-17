@@ -212,7 +212,7 @@
 :root .main-entityHeader-withBackgroundImage,
 :root .main-entityHeader-withBackgroundImage .encore-internal-color-text-base,
 :root .main-shelf-shelfGrid a > [style*=background-color] > span,
-:root [style*="background-image"] .main-nowPlayingView-sectionHeader h2 {
+:root [style*=background-image] .main-nowPlayingView-sectionHeader h2 {
   color: var(--ctp-on-media);
 }
 
