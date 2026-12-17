@@ -10,6 +10,7 @@
   --ctp-shadow: oklch(from var(--spice-main) 0 0 0 / calc(0.5 - 0.35 * clamp(0, (l - 0.5) * 1000, 1)));
   // Text on photos and saturated cards: dark text colors are lightened
   --ctp-on-media: oklch(from var(--spice-text) max(l, clamp(0, (0.66 - l) * 1000, 0.95)) c h);
+  --ctp-menu-backdrop: oklab(from var(--spice-main-elevated) l a b / clamp(0, (l - 0.5) * 1000, 1));
   --entity-image-box-shadow: 0 4px 60px var(--ctp-shadow);
 }
 

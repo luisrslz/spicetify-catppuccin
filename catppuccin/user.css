@@ -189,6 +189,7 @@
   --ctp-veil: oklch(from var(--spice-main) 1 0 0 / calc(0.75 * clamp(0, (l - 0.5) * 1000, 1)));
   --ctp-shadow: oklch(from var(--spice-main) 0 0 0 / calc(0.5 - 0.35 * clamp(0, (l - 0.5) * 1000, 1)));
   --ctp-on-media: oklch(from var(--spice-text) max(l, clamp(0, (0.66 - l) * 1000, 0.95)) c h);
+  --ctp-menu-backdrop: oklab(from var(--spice-main-elevated) l a b / clamp(0, (l - 0.5) * 1000, 1));
   --entity-image-box-shadow: 0 4px 60px var(--ctp-shadow);
 }
 
@@ -245,9 +246,10 @@
   --carousel-end-chevron-gradient: var(--spice-main);
 }
 
-:root .encore-dark-theme .encore-inverted-light-set {
-  --background-highlight: var(--spice-overlay2) !important;
-  --background-press: var(--spice-subtext) !important;
+:root .encore-dark-theme .encore-inverted-light-set,
+:root.encore-dark-theme .encore-inverted-light-set {
+  --background-highlight: color-mix(in srgb, var(--background-base) 85%, var(--spice-main)) !important;
+  --background-press: color-mix(in srgb, var(--background-base) 70%, var(--spice-main)) !important;
 }
 :root .x-filterBox-searchIcon {
   color: var(--spice-subtext);
@@ -353,6 +355,19 @@
 :root .main-contextMenu-menuItemButton:hover,
 :root .main-contextMenu-menuItemButton:not([aria-checked=true]):focus {
   color: var(--spice-subtext);
+}
+
+.spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen) body::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 999;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--ctp-menu-backdrop);
+  pointer-events: none;
 }
 
 .spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen) body::after {

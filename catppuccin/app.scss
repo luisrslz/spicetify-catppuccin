@@ -8,9 +8,10 @@
 :root {
 
   // Spicetify doesnt fully support light-sets yet, so we have to manually set the colors for the light theme
-  .encore-dark-theme .encore-inverted-light-set {
-    --background-highlight: var(--spice-overlay2) !important;
-    --background-press: var(--spice-subtext) !important;
+  .encore-dark-theme .encore-inverted-light-set,
+  &.encore-dark-theme .encore-inverted-light-set {
+    --background-highlight: color-mix(in srgb, var(--background-base) 85%, var(--spice-main)) !important;
+    --background-press: color-mix(in srgb, var(--background-base) 70%, var(--spice-main)) !important;
   }
 
   // Inputs / Icons
@@ -151,6 +152,21 @@
   .main-contextMenu-menuItemButton:not([aria-checked="true"]):focus {
     color: var(--spice-subtext);
   }
+}
+
+// The menu dots are drawn by Spotify itself and always white, so light schemes need
+// the same grey as the other buttons behind them. Transparent on dark schemes.
+.spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen) body::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 999;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--ctp-menu-backdrop);
+  pointer-events: none;
 }
 
 .spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen) body::after {
