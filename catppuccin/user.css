@@ -212,9 +212,34 @@
 :root .main-entityHeader-withBackgroundImage,
 :root .main-entityHeader-withBackgroundImage .encore-internal-color-text-base,
 :root .main-shelf-shelfGrid a > [style*=background-color] > span,
-:root .main-nowPlayingView-section[style*="--lyrics-color-active"] .main-nowPlayingView-sectionHeader h2,
-:root [style*="linear-gradient(rgba(0, 0, 0, 0.5)"] .main-nowPlayingView-sectionHeader h2 {
+:root [style*="background-image"] .main-nowPlayingView-sectionHeader h2 {
   color: var(--ctp-on-media);
+}
+
+:root [style*="--lyrics-color-active"] {
+  --lyrics-color-active: var(--spice-text) !important;
+  --lyrics-color-inactive: var(--spice-overlay2) !important;
+  --lyrics-color-passed: var(--spice-text) !important;
+  --lyrics-color-background: var(--section-background-base, var(--spice-main)) !important;
+}
+
+:root .Root__cinema-view {
+  outline-color: var(--spice-sidebar);
+}
+
+:root .Root__cinema-view [style*="--cinema-mode-bg-color"] {
+  --cinema-mode-bg-color-from: var(--spice-main) !important;
+  --cinema-mode-bg-color-to: var(--spice-main) !important;
+}
+
+:root .Root__cinema-view [style*="--header-text-color"] {
+  --header-text-color: var(--spice-text) !important;
+  --header-buttons-hover-bg: var(--spice-main-elevated) !important;
+  --text-base: var(--spice-text) !important;
+}
+
+:root .Root__cinema-view [style*="--header-text-color"]::before {
+  background: linear-gradient(var(--spice-main), transparent);
 }
 
 :root .search-searchCategory-contentArea {

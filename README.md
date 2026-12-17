@@ -12,7 +12,7 @@ An unofficial fork of [catppuccin/spicetify](https://github.com/catppuccin/spice
 - Themed playback progress bar
 - Themed sticky headers on the home page and in playlists
 - Fixed the playing indicator in track lists
-- Flat pages without color gradients
+- Flat pages without color gradients, including lyrics and the expanded now playing view
 - Readable Latte flavor, also on photos and colored cards
 - Window buttons on Windows blend into the title bar (dark flavors)
 
