@@ -195,6 +195,7 @@
 :root .playlist-playlist-actionBarBackground-background {
   display: none;
 }
+
 :root .main-entityHeader-shadow {
   box-shadow: 0 4px 60px var(--ctp-shadow);
 }
