@@ -132,26 +132,6 @@
   color: var(--spice-subtext) !important;
   background-color: var(--spice-main-elevated) !important;
 }
-:root .Root__top-bar header,
-:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) {
-  background-color: var(--spice-main) !important;
-}
-:root .Root__top-bar header .main-topBar-background,
-:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-background {
-  --background-base: var(--spice-main) !important;
-  background-color: var(--spice-main) !important;
-}
-:root .Root__top-bar header .main-topBar-overlay,
-:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-overlay {
-  background-color: var(--spice-main) !important;
-}
-:root .main-topBar-container,
-:root .main-topBar-container .main-topBar-background,
-:root .main-topBar-container .main-topBar-overlay,
-:root .main-topBar-container .main-topBar-topbarContent,
-:root .main-topBar-container .main-entityHeader-topbarContent {
-  transition: none !important;
-}
 :root .Root__top-bar header .Svg-img-24-icon.home-active-icon,
 :root .main-topBar-container .Svg-img-24-icon.home-active-icon {
   color: var(--spice-player);
@@ -169,6 +149,31 @@
 :root .main-topBar-container .main-entityHeader-withBackgroundImage {
   background-color: rgba(var(--spice-rgb-player), 0.2);
 }
+
+:root .Root__top-bar header,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) {
+  background-color: var(--spice-main) !important;
+}
+
+:root .Root__top-bar header .main-topBar-background,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-background {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+}
+
+:root .Root__top-bar header .main-topBar-overlay,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-overlay {
+  background-color: var(--spice-main) !important;
+}
+
+:root .main-topBar-container,
+:root .main-topBar-container .main-topBar-background,
+:root .main-topBar-container .main-topBar-overlay,
+:root .main-topBar-container .main-topBar-topbarContent,
+:root .main-topBar-container .main-entityHeader-topbarContent {
+  transition: none !important;
+}
+
 :root .main-home-filterChipsSection {
   --background-base: var(--spice-main) !important;
   background-color: var(--spice-main) !important;
@@ -229,7 +234,7 @@
 
 :root .main-entityHeader-withBackgroundImage,
 :root .main-entityHeader-withBackgroundImage .encore-internal-color-text-base,
-:root .main-shelf-shelfGrid a > [style*="background-color"] > span,
+:root .main-shelf-shelfGrid a > [style*=background-color] > span,
 :root .main-nowPlayingView-section[style*="--lyrics-color-active"] .main-nowPlayingView-sectionHeader h2,
 :root [style*="linear-gradient(rgba(0, 0, 0, 0.5)"] .main-nowPlayingView-sectionHeader h2 {
   color: var(--ctp-on-media);
