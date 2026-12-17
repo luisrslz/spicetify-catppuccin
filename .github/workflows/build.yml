@@ -26,7 +26,3 @@ jobs:
           commit_message: "chore: compile css"
           commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
           branch: ${{ github.ref }}
-
-      # The Marketplace loads these files through jsDelivr, which caches them for 12 hours
-      - name: Purge CDN Cache
-        run: curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/catppuccin/{user.css,theme.js}"
