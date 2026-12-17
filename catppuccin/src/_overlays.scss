@@ -35,7 +35,7 @@
   color: var(--ctp-on-media);
 }
 
-// Lyrics use colors from the cover
+// Use theme colors for lyrics instead of colors from the cover
 :root [style*="--lyrics-color-active"] {
   --lyrics-color-active: var(--spice-text) !important;
   --lyrics-color-inactive: var(--spice-overlay2) !important;
