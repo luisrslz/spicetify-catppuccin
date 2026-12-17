@@ -376,6 +376,6 @@
   right: 0;
   z-index: 999;
   backdrop-filter: brightness(2.12);
-  width: 135px;
+  width: calc(135px + mod(100vw, 1px));
   height: 64px;
 }
