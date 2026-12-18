@@ -6,12 +6,17 @@
   --entity-image-box-shadow: 0 4px 60px var(--ctp-shadow);
 }
 
-/* Flat pages without color gradients */
-:root .main-home-homeHeader,
-:root .main-actionBarBackground-background,
-:root .main-entityHeader-backgroundColor,
-:root .playlist-playlist-actionBarBackground-background {
-  display: none;
+/* Flat pages and sticky headers. Spotify sets cover colors inline on empty elements,
+   which unlike the class names is the same on every platform. */
+:root main div:empty:is([style*="background-color"], [style*="--background-base:"]),
+:root .main-topBar-background,
+:root .main-topBar-overlay {
+  background: var(--spice-main) !important;
+}
+
+:root main div:empty[style*="--background-base:"]::after,
+:root [data-testid="entity-header"] > div:empty:not([style]) {
+  background: none !important;
 }
 
 :root .main-entityHeader-shadow {
@@ -22,14 +27,6 @@
   box-shadow: 0 8px 24px var(--ctp-shadow);
 }
 
-/* Sticky headers use the theme color instead of the cover color */
-:root .main-topBar-background,
-:root .main-topBar-overlay,
-:root .main-home-filterChipsSection,
-:root .main-home-filterChipsSection::after {
-  --background-base: var(--spice-main) !important;
-  background-color: var(--spice-main) !important;
-}
 
 :root .main-topBar-container button {
   color: var(--spice-subtext) !important;
