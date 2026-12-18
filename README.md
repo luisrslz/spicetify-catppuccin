@@ -1,20 +1,20 @@
 # Catppuccin for Spicetify (Unofficial)
 
-An unofficial fork of [catppuccin/spicetify](https://github.com/catppuccin/spicetify) with fixes for current Spotify versions. This project is not affiliated with or endorsed by the Catppuccin organization.
+A flat, lightweight [Catppuccin](https://catppuccin.com) theme for current Spotify versions, originally based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify). This project is not affiliated with or endorsed by the Catppuccin organization.
 
 [![View on GitHub](https://img.shields.io/badge/View_on_GitHub-cba6f7?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin) [![Report an issue](https://img.shields.io/badge/Report_an_issue-b4befe?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin/issues/new)
 
 ![Spicetify Theme Preview](assets/preview.webp)
 
-## Changes compared to the original
+## Features
 
-- Accent color setting shows up on the settings page again
-- Themed playback progress bar
-- Themed sticky headers on the home page and in playlists
-- Fixed the playing indicator in track lists
+- All four flavors: Latte, Frappé, Macchiato and Mocha
+- Accent color of your choice in Spotify's settings
 - Flat pages without color gradients, including lyrics and the expanded now playing view
+- Themed progress bar, sticky headers and playing indicator
 - Readable Latte flavor, also on photos and colored cards
-- Window buttons on Windows blend into the title bar (dark flavors)
+- Window buttons on Windows blend into the title bar
+- Plain CSS without a build step, only rules that still apply to current Spotify
 
 ## Previews
 
@@ -73,19 +73,15 @@ Open Spotify's settings page and pick an accent color in the Catppuccin section.
 
 Found a bug or have an idea? [Open an issue](https://github.com/luisrslz/spicetify-catppuccin/issues/new) and include your Spotify version, Spicetify version, operating system and flavor. A screenshot helps too. Pull requests are welcome.
 
-Please report problems with this fork here and not to the Catppuccin organization.
+Please report problems with this theme here and not to the Catppuccin organization.
 
 ## Development
 
-The styles live in `catppuccin/app.scss` and `catppuccin/src`. `catppuccin/user.css` is generated from them, so don't edit it by hand:
-
-```sh
-npx sass catppuccin/app.scss:catppuccin/user.css --no-source-map
-```
+The theme is plain CSS without a build step: edit `catppuccin/user.css` directly. `catppuccin/theme.js` adds the accent color setting.
 
 ## Credits
 
-Based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify), created by [davidbgonz](https://github.com/davidbgonz) and maintained by [OlaoluwaM](https://github.com/OlaoluwaM), [ghostx31](https://github.com/ghostx31) and [OhItsTom](https://github.com/ohitstom).
+Colors from the [Catppuccin](https://catppuccin.com) palette. Originally based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify), which also provides the color schemes and equalizer animations. It was created by [davidbgonz](https://github.com/davidbgonz) and maintained by [OlaoluwaM](https://github.com/OlaoluwaM), [ghostx31](https://github.com/ghostx31) and [OhItsTom](https://github.com/ohitstom).
 
 ## License
 
