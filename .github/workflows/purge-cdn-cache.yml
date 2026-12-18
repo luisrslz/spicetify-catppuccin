@@ -1,0 +1,35 @@
+name: Purge CDN cache
+
+# Marketplace loads the theme from jsDelivr, which caches files for 12 hours
+
+on:
+  push:
+    branches: [main]
+    paths: ["catppuccin/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: purge-cdn-cache
+  cancel-in-progress: true
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    # Has a wait timer of 8 minutes, because jsDelivr caches the old files again if purged too early
+    environment: cdn
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          url=jsdelivr.net/gh/$GITHUB_REPOSITORY@main/catppuccin
+          for try in 1 2 3; do
+            curl -fsS "https://purge.$url/{user.css,theme.js}"
+            sleep 300
+            if curl -fsS "https://cdn.$url/user.css" | cmp - catppuccin/user.css &&
+               curl -fsS "https://cdn.$url/theme.js" | cmp - catppuccin/theme.js; then
+              exit 0
+            fi
+          done
+          exit 1
