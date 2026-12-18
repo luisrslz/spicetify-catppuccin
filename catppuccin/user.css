@@ -27,7 +27,6 @@
   box-shadow: 0 8px 24px var(--ctp-shadow);
 }
 
-
 :root .main-topBar-container button {
   color: var(--spice-subtext) !important;
   background-color: var(--spice-main-elevated) !important;
@@ -38,16 +37,17 @@
   --carousel-end-chevron-gradient: var(--spice-main);
 }
 
-/* Song count, duration etc. are hard-coded to white */
-:root .main-entityHeader-withoutBackgroundImage .main-entityHeader-metaData > *::before,
-:root .main-entityHeader-withoutBackgroundImage .main-entityHeader-metaData .encore-internal-color-text-subdued {
+/* Song count, duration etc. are hard-coded to white.
+   Headers without a photo have an empty element for the color gradient. */
+:root [data-testid="entity-header"]:has(> :empty) .main-entityHeader-metaData > *::before,
+:root [data-testid="entity-header"]:has(> :empty) .main-entityHeader-metaData .encore-internal-color-text-subdued {
   color: var(--spice-subtext) !important;
 }
 
-:root .main-entityHeader-withBackgroundImage,
-:root .main-entityHeader-withBackgroundImage .encore-internal-color-text-base,
-:root .main-shelf-shelfGrid a > [style*="background-color"] > span,
-:root [style*="background-image"] .main-nowPlayingView-sectionHeader h2 {
+:root [data-testid="entity-header"]:not(:has(> :empty)),
+:root [data-testid="entity-header"]:not(:has(> :empty)) .encore-internal-color-text-base,
+:root main a > [style*="background-color"] > span,
+:root [style*="background-image"] h2 {
   color: var(--ctp-on-media);
 }
 
@@ -60,22 +60,22 @@
 }
 
 /* Expanded now playing view */
-:root .Root__cinema-view {
+:root :has(> [style*="--header-text-color"]) {
   outline-color: var(--spice-sidebar);
 }
 
-:root .Root__cinema-view [style*="--cinema-mode-bg-color"] {
+:root [style*="--cinema-mode-bg-color"] {
   --cinema-mode-bg-color-from: var(--spice-main) !important;
   --cinema-mode-bg-color-to: var(--spice-main) !important;
 }
 
-:root .Root__cinema-view [style*="--header-text-color"] {
+:root [style*="--header-text-color"] {
   --header-text-color: var(--spice-text) !important;
   --header-buttons-hover-bg: var(--spice-main-elevated) !important;
   --text-base: var(--spice-text) !important;
 }
 
-:root .Root__cinema-view [style*="--header-text-color"]::before {
+:root [style*="--header-text-color"]::before {
   background: linear-gradient(var(--spice-main), transparent);
 }
 
@@ -101,10 +101,6 @@
 }
 
 /* Inputs */
-:root .x-filterBox-searchIcon {
-  color: var(--spice-subtext);
-}
-
 :root .x-filterBox-filterInput {
   background-color: var(--spice-surface0);
   color: var(--spice-subtext);
@@ -121,21 +117,21 @@
   color: var(--spice-overlay0);
 }
 
-:root .main-dropDown-dropDown {
+:root select {
   color: var(--spice-text);
   background-color: var(--spice-surface0);
 }
 
-:root .main-dropDown-dropDown:hover:not(:disabled) {
+:root select:hover:not(:disabled) {
   background-color: var(--spice-surface1);
 }
 
-:root .main-dropDown-dropDown:focus {
+:root select:focus {
   outline: 2px solid var(--spice-overlay1);
   outline-offset: 1px;
 }
 
-:root .main-dropDown-dropDown:disabled {
+:root select:disabled {
   color: var(--spice-button-disabled);
   opacity: 0.6;
 }
@@ -145,24 +141,24 @@
   font-weight: bold;
 }
 
-:root .x-toggle-indicatorWrapper {
+:root [type="checkbox"] ~ span {
   background-color: var(--spice-surface0);
 }
 
-:root .x-toggle-indicatorWrapper .x-toggle-indicator {
+:root [type="checkbox"] ~ span > span {
   background-color: var(--spice-text);
 }
 
-:root input:checked ~ .x-toggle-indicatorWrapper,
-:root input:hover:not([disabled], :active) ~ .x-toggle-indicatorWrapper {
+:root [type="checkbox"]:checked ~ span,
+:root [type="checkbox"]:hover:not([disabled], :active) ~ span {
   background-color: var(--spice-surface1);
 }
 
-:root input:checked:hover:not([disabled], :active) ~ .x-toggle-indicatorWrapper {
+:root [type="checkbox"]:checked:hover:not([disabled], :active) ~ span {
   background-color: var(--spice-overlay0);
 }
 
-:root input:focus-visible ~ .x-toggle-indicatorWrapper {
+:root [type="checkbox"]:focus-visible ~ span {
   outline: 2px solid var(--spice-overlay1);
   outline-offset: 2px;
 }
