@@ -1,7 +1,7 @@
 [
   {
     "name": "Catppuccin (Unofficial)",
-    "description": "Unofficial fork of the Catppuccin theme with fixes for current Spotify versions",
+    "description": "Flat, lightweight Catppuccin theme for current Spotify versions (unofficial)",
     "preview": "assets/marketplace.webp",
     "readme": "README.md",
     "usercss": "catppuccin/user.css",
