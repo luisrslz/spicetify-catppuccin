@@ -1,0 +1,41 @@
+name: Bug report
+description: Something looks wrong or doesn't work
+labels: [bug]
+assignees: [luisrslz]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: A screenshot helps a lot.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Spotify version
+      description: "Menu → Help → About Spotify, or `spotify --version` on Linux"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Spicetify version
+      description: "Output of `spicetify -v`"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Flavor
+      options: [Latte, Frappé, Macchiato, Mocha]
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Installed via
+      options: [Marketplace, Manually]
+    validations:
+      required: true
