@@ -39,8 +39,8 @@
   setAccent(select.value);
 
   function insertSection(tries = 50) {
-    const header = document.querySelector(".x-settings-headerContainer");
-    if (header) header.after(section);
+    const first = document.querySelector(".x-settings-section");
+    if (first) first.before(section);
     else if (tries) setTimeout(insertSection, 100, tries - 1);
   }
   const onPage = ({ pathname }) => pathname === "/preferences" && insertSection();
