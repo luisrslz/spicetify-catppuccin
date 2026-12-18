@@ -50,6 +50,7 @@ jobs:
           cd "$RUNNER_TEMP"
           curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/css-map.json -o map.json
           cat "$GITHUB_WORKSPACE/catppuccin/theme.js" >> spotify.txt
+          curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/src/jsHelper/spicetifyWrapper/custom-apps.js >> spotify.txt
           status=0
           for class in $(grep -oE '\.[a-zA-Z_][a-zA-Z0-9_-]+' "$GITHUB_WORKSPACE/catppuccin/user.css" | cut -c2- | sort -u); do
             # Spicetify replaces Spotify's random class names with readable ones
