@@ -53,6 +53,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/src/jsHelper/spicetifyWrapper/custom-apps.js >> spotify.txt
           status=0
           for class in $(grep -oE '\.[a-zA-Z_][a-zA-Z0-9_-]+' "$GITHUB_WORKSPACE/catppuccin/user.css" | cut -c2- | sort -u); do
+            # Only used on Windows and not mapped on macOS
+            [ "$RUNNER_OS-$class" = macOS-Root__cinema-view--controls-hidden ] && continue
             # Spicetify replaces Spotify's random class names with readable ones
             jq -br --arg class "$class" '$class, (to_entries[] | select(.value == $class).key)' map.json > names.txt
             if ! grep -qFf names.txt spotify.txt; then
