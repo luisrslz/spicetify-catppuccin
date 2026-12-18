@@ -17,31 +17,35 @@
     style.setProperty("--spice-equalizer", `url("${assets}${gif}")`);
   }
 
-  // Settings section with the same structure as Spotify's own
-  const section = document.createElement("div");
-  section.className = "x-settings-section";
-  section.innerHTML = `
-    <h2 class="encore-text-body-medium-bold encore-internal-color-text-base">Catppuccin</h2>
-    <div class="x-settings-row" data-settings-row>
-      <div class="x-settings-firstColumn">
-        <label class="encore-text-body-small encore-internal-color-text-subdued" for="catppuccin-accent">Choose an accent color</label>
-      </div>
-      <div class="x-settings-secondColumn">
-        <select class="main-dropDown-dropDown" id="catppuccin-accent">${accents.map((a) => `<option>${a}</option>`).join("")}</select>
-      </div>
-    </div>`;
-  const select = section.querySelector("select");
-  select.value = localStorage.getItem("catppuccin-accentColor") ?? "none";
-  select.onchange = () => {
-    localStorage.setItem("catppuccin-accentColor", select.value);
-    setAccent(select.value);
-  };
-  setAccent(select.value);
+  const storageKey = "catppuccin-accentColor";
+  setAccent(localStorage.getItem(storageKey) ?? "none");
 
+  // Copy Spotify's language section, because class names differ between platforms
+  function createSection(original) {
+    const section = original.cloneNode(true);
+    const label = section.querySelector("label");
+    const select = section.querySelector("select");
+    section.querySelector("h2").textContent = "Catppuccin";
+    label.textContent = "Choose an accent color";
+    label.removeAttribute("id");
+    label.htmlFor = select.id = "catppuccin-accent";
+    select.removeAttribute("aria-labelledby");
+    select.replaceChildren(...accents.map((accent) => new Option(accent)));
+    select.value = localStorage.getItem(storageKey) ?? "none";
+    select.onchange = () => {
+      localStorage.setItem(storageKey, select.value);
+      setAccent(select.value);
+    };
+    return section;
+  }
+
+  let section;
   function insertSection(tries = 50) {
-    const first = document.querySelector(".x-settings-section");
-    if (first) first.before(section);
-    else if (tries) setTimeout(insertSection, 100, tries - 1);
+    const language = document.getElementById("desktop.settings.selectLanguage")?.closest("[data-settings-row]").parentElement;
+    if (language) {
+      section ??= createSection(language);
+      document.querySelector("[data-settings-row]").parentElement.before(section);
+    } else if (tries) setTimeout(insertSection, 100, tries - 1);
   }
   const onPage = ({ pathname }) => pathname === "/preferences" && insertSection();
   onPage(Platform.History.location);
