@@ -20,6 +20,52 @@
   const storageKey = "catppuccin-accentColor";
   setAccent(localStorage.getItem(storageKey) ?? "none");
 
+  // Crying cats shoot out of the card when it is closed
+  function cryingCats({ left, top, width }) {
+    for (let i = 0; i < 24; i++) {
+      const cat = document.createElement("span");
+      cat.className = "ctp-cat";
+      cat.textContent = "😿";
+      cat.style.left = `${left + width / 2}px`;
+      cat.style.top = `${top + 16}px`;
+      document.body.append(cat);
+
+      const timing = { duration: 2400, delay: i * 45, fill: "backwards" };
+      const height = 250 + Math.random() * 350;
+      cat.animate({ translate: ["-50%", `${(Math.random() - 0.5) * 1000}px`] }, timing);
+      cat.animate({ scale: [0, 1] }, { ...timing, duration: 300 });
+      cat.animate([
+        { transform: "none", easing: "ease-out" },
+        { transform: `translateY(-${height}px)`, offset: 0.4, easing: "ease-in" },
+        { transform: `translateY(100vh) rotate(${(Math.random() - 0.5) * 720}deg)` },
+      ], timing).onfinish = () => cat.remove();
+    }
+  }
+
+  // Ask for a star once, a few days after the first start
+  const starKey = "catppuccin-firstStart";
+  const firstStart = localStorage.getItem(starKey) ?? Date.now();
+  localStorage.setItem(starKey, firstStart);
+  if (firstStart !== "asked" && Date.now() - firstStart > 3 * 24 * 60 * 60 * 1000) {
+    const card = document.createElement("div");
+    card.className = "ctp-star-card";
+    card.innerHTML = `
+      <button aria-label="Close">✕</button>
+      <strong>Hey, glad you're still here 👋</strong>
+      <p>Enjoying this alternative?<br>A star helps others find it too! :)</p>
+      <a href="https://github.com/luisrslz/spicetify-catppuccin" target="_blank">★ Star on GitHub</a>`;
+    card.onclick = ({ target }) => {
+      if (!target.closest("a, button")) return;
+      localStorage.setItem(starKey, "asked");
+      if (target.closest("button")) {
+        cryingCats(card.getBoundingClientRect());
+        Spicetify.showNotification("No worries, I won't ask again!", false, 4000);
+      }
+      card.remove();
+    };
+    document.body.append(card);
+  }
+
   // Copy Spotify's language section, because class names differ between platforms
   function createSection(original) {
     const section = original.cloneNode(true);

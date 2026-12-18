@@ -204,6 +204,68 @@
   border-radius: 6px;
 }
 
+/* GitHub star hint */
+.ctp-star-card {
+  position: fixed;
+  right: 0;
+  bottom: 104px;
+  left: 0;
+  z-index: 999;
+  width: 280px;
+  margin: auto;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--spice-subtext);
+  background-color: var(--spice-main-elevated);
+  box-shadow: 0 8px 24px var(--ctp-shadow);
+  animation: ctp-star-card 0.4s 5s ease-out backwards;
+}
+
+@keyframes ctp-star-card {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.ctp-star-card button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.ctp-star-card p {
+  margin: 4px 0 12px;
+}
+
+.ctp-star-card a {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 500px;
+  font-weight: bold;
+  color: var(--spice-main);
+  background-color: var(--spice-text);
+  transition: transform 0.15s cubic-bezier(0.3, 0, 0, 1);
+}
+
+.ctp-star-card a:hover {
+  text-decoration: none;
+  transform: scale(1.04);
+}
+
+.ctp-cat {
+  position: fixed;
+  z-index: 998;
+  font-size: 64px;
+  pointer-events: none;
+}
+
 /* Windows title bar. The menu dots are drawn by Spotify itself and always white,
    so light schemes need the same grey as the other buttons behind them. */
 .spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen, :has(.Root__cinema-view--controls-hidden)) body::before {
