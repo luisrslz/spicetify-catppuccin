@@ -1,0 +1,57 @@
+name: Check classes
+
+# Reports classes in user.css that don't exist in the current Spotify version
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Spotify
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            brew install --cask spotify
+            defaults read /Applications/Spotify.app/Contents/Info CFBundleShortVersionString
+            app=/Applications/Spotify.app
+          else
+            repo=https://repository.spotify.com
+            deb=$(curl -fsSL $repo/dists/stable/non-free/binary-amd64/Packages | awk '/^Filename:.*spotify-client_/ { print $2 }')
+            echo "$deb"
+            curl -fsSL "$repo/$deb" -o "$RUNNER_TEMP/spotify.deb"
+            app=$RUNNER_TEMP/spotify
+            dpkg -x "$RUNNER_TEMP/spotify.deb" "$app"
+          fi
+          unzip -p "$(find "$app" -name xpui.spa)" "*.css" "*.js" "*.html" > "$RUNNER_TEMP/spotify.txt"
+
+      - name: Check classes
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/css-map.json -o map.json
+          cat "$GITHUB_WORKSPACE/catppuccin/theme.js" >> spotify.txt
+          status=0
+          for class in $(grep -oE '\.[a-zA-Z_][a-zA-Z0-9_-]+' "$GITHUB_WORKSPACE/catppuccin/user.css" | cut -c2- | sort -u); do
+            # Spicetify replaces Spotify's random class names with readable ones
+            jq -r --arg class "$class" '$class, (to_entries[] | select(.value == $class).key)' map.json > names.txt
+            if ! grep -qFf names.txt spotify.txt; then
+              echo "::error file=catppuccin/user.css::missing: $class"
+              status=1
+            fi
+          done
+          exit $status
