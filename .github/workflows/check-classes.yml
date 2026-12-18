@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -30,6 +30,11 @@ jobs:
             brew install --cask spotify
             defaults read /Applications/Spotify.app/Contents/Info CFBundleShortVersionString
             app=/Applications/Spotify.app
+          elif [ "$RUNNER_OS" = Windows ]; then
+            app=$RUNNER_TEMP/spotify
+            curl -fsSL https://download.scdn.co/SpotifyFullSetupX64.exe -o "$RUNNER_TEMP/setup.exe"
+            MSYS_NO_PATHCONV=1 "$RUNNER_TEMP/setup.exe" /extract "$app"
+            powershell "(Get-Item '$app/Spotify.exe').VersionInfo.ProductVersion"
           else
             repo=https://repository.spotify.com
             deb=$(curl -fsSL $repo/dists/stable/non-free/binary-amd64/Packages | awk '/^Filename:.*spotify-client_/ { print $2 }')
@@ -38,7 +43,7 @@ jobs:
             app=$RUNNER_TEMP/spotify
             dpkg -x "$RUNNER_TEMP/spotify.deb" "$app"
           fi
-          unzip -p "$(find "$app" -name xpui.spa)" "*.css" "*.js" "*.html" > "$RUNNER_TEMP/spotify.txt"
+          7z x -so "$(find "$app" -name xpui.spa)" -r "*.css" "*.js" "*.html" > "$RUNNER_TEMP/spotify.txt"
 
       - name: Check classes
         run: |
@@ -48,7 +53,7 @@ jobs:
           status=0
           for class in $(grep -oE '\.[a-zA-Z_][a-zA-Z0-9_-]+' "$GITHUB_WORKSPACE/catppuccin/user.css" | cut -c2- | sort -u); do
             # Spicetify replaces Spotify's random class names with readable ones
-            jq -r --arg class "$class" '$class, (to_entries[] | select(.value == $class).key)' map.json > names.txt
+            jq -br --arg class "$class" '$class, (to_entries[] | select(.value == $class).key)' map.json > names.txt
             if ! grep -qFf names.txt spotify.txt; then
               echo "::error file=catppuccin/user.css::missing: $class"
               status=1
