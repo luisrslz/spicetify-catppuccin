@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea to improve the theme
+labels: [enhancement]
+assignees: [luisrslz]
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to see?
+      description: Screenshots or mockups are welcome.
+    validations:
+      required: true
