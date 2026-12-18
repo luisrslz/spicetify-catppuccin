@@ -2,7 +2,7 @@
 
 A flat, lightweight [Catppuccin](https://catppuccin.com) theme for current Spotify versions, originally based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify). This project is not affiliated with or endorsed by the Catppuccin organization.
 
-[![View on GitHub](https://img.shields.io/badge/View_on_GitHub-cba6f7?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin) [![Report an issue](https://img.shields.io/badge/Report_an_issue-b4befe?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin/issues/new)
+[![View on GitHub](https://img.shields.io/badge/View_on_GitHub-cba6f7?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin) [![Report an issue](https://img.shields.io/badge/Report_an_issue-b4befe?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin/issues/new/choose)
 
 ![Spicetify Theme Preview](assets/preview.webp)
 
@@ -71,7 +71,7 @@ Open Spotify's settings page and pick an accent color in the Catppuccin section.
 
 ## Issues and contributing
 
-Found a bug or have an idea? [Open an issue](https://github.com/luisrslz/spicetify-catppuccin/issues/new) and include your Spotify version, Spicetify version, operating system and flavor. A screenshot helps too. Pull requests are welcome.
+Found a bug or have an idea? [Open an issue](https://github.com/luisrslz/spicetify-catppuccin/issues/new/choose) and include your Spotify version, Spicetify version, operating system and flavor. A screenshot helps too. Pull requests are welcome.
 
 Please report problems with this theme here and not to the Catppuccin organization.
 
