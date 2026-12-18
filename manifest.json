@@ -10,8 +10,7 @@
       "https://raw.githubusercontent.com/luisrslz/spicetify-catppuccin/main/catppuccin/theme.js"
     ],
     "authors": [
-      { "name": "luisrslz", "url": "https://github.com/luisrslz" },
-      { "name": "Catppuccin Org (original)", "url": "https://github.com/catppuccin" }
+      { "name": "luisrslz", "url": "https://github.com/luisrslz" }
     ],
     "tags": ["catppuccin", "unofficial"]
   }

@@ -1,6 +1,6 @@
 # Catppuccin for Spicetify (Unofficial)
 
-A flat, lightweight [Catppuccin](https://catppuccin.com) theme for current Spotify versions, originally based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify). This project is not affiliated with or endorsed by the Catppuccin organization.
+A flat, lightweight [Catppuccin](https://catppuccin.com) theme for current Spotify versions. This project is not affiliated with or endorsed by the Catppuccin organization.
 
 [![View on GitHub](https://img.shields.io/badge/View_on_GitHub-cba6f7?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin) [![Report an issue](https://img.shields.io/badge/Report_an_issue-b4befe?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin/issues/new/choose)
 
@@ -81,7 +81,7 @@ The theme is plain CSS without a build step: edit `catppuccin/user.css` directly
 
 ## Credits
 
-Colors from the [Catppuccin](https://catppuccin.com) palette. Originally based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify), which also provides the color schemes and equalizer animations. It was created by [davidbgonz](https://github.com/davidbgonz) and maintained by [OlaoluwaM](https://github.com/OlaoluwaM), [ghostx31](https://github.com/ghostx31) and [OhItsTom](https://github.com/ohitstom).
+Based on [catppuccin/spicetify](https://github.com/catppuccin/spicetify), with colors from the [Catppuccin](https://catppuccin.com) palette.
 
 ## License
 
