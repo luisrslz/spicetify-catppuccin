@@ -206,7 +206,7 @@
 
 /* Windows title bar. The menu dots are drawn by Spotify itself and always white,
    so light schemes need the same grey as the other buttons behind them. */
-.spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen) body::before {
+.spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen, :has(.Root__cinema-view--controls-hidden)) body::before {
   content: "";
   position: absolute;
   top: 16px;
@@ -221,12 +221,12 @@
 
 /* The native window buttons darken what is behind them, so brighten it back.
    Hidden while resizing because the page lags behind the window. */
-.spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen) body:not(.ctp-resizing)::after {
+.spotify__os--is-windows.spotify__container--is-desktop:not(.fullscreen, :has(.Root__cinema-view--controls-hidden)) body:not(.ctp-resizing)::after {
   content: "";
   position: absolute;
   right: 0;
   z-index: 999;
   backdrop-filter: brightness(2.12);
-  width: calc(135px + mod(100vw, 1px));
+  width: calc(135px + mod(100vw + 0.01px, 1px));
   height: 64px;
 }
