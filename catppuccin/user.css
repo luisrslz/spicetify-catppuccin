@@ -60,7 +60,7 @@
 }
 
 /* Expanded now playing view */
-:root :has(> [style*="--header-text-color"]) {
+:root .Root__top-container > div {
   outline-color: var(--spice-sidebar);
 }
 
