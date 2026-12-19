@@ -10,7 +10,7 @@ A flat, lightweight [Catppuccin](https://catppuccin.com) theme for current Spoti
 
 - All four flavors: Latte, Frappé, Macchiato and Mocha
 - Accent color of your choice in Spotify's settings
-- Flat pages without color gradients, including lyrics and the expanded now playing view
+- Page gradients follow your accent color instead of the cover and can be turned off
 - Themed progress bar, sticky headers and playing indicator
 - Readable Latte flavor, also on photos and colored cards
 - Window buttons on Windows blend into the title bar

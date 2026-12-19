@@ -14,6 +14,27 @@
   background: var(--spice-main) !important;
 }
 
+/* Gradient in the accent color, set by theme.js. Headers show its upper half and
+   the area below them the lower half, so it runs through both. */
+:root main div:empty:is([style*="background-color"], [style*="--background-base:"]):not([style*="opacity"]) {
+  background: linear-gradient(var(--ctp-gradient, var(--spice-main)), var(--spice-main)) 0 var(--ctp-gradient-y, 0) / 100% var(--ctp-gradient-height, 100%) !important;
+}
+
+/* Stays above the area below it, which would cut off the cover shadow */
+:root [data-testid="entity-header"] {
+  --ctp-gradient-height: 200%;
+  z-index: 1;
+}
+
+:root [data-testid="entity-header"] ~ * {
+  --ctp-gradient-height: 200%;
+  --ctp-gradient-y: 100%;
+}
+
+:root [data-testid="entity-header"] > div:empty[style] {
+  height: calc(100% + 1px);
+}
+
 :root main div:empty[style*="--background-base:"]::after,
 :root [data-testid="entity-header"] > div:empty:not([style]) {
   background: none !important;
