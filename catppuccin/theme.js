@@ -42,17 +42,17 @@
     }
   }
 
-  // Ask for a star once, a few days after the first start
+  // Ask for a star once, a week after the first start
   const starKey = "catppuccin-firstStart";
   const firstStart = localStorage.getItem(starKey) ?? Date.now();
   localStorage.setItem(starKey, firstStart);
-  if (firstStart !== "asked" && Date.now() - firstStart > 3 * 24 * 60 * 60 * 1000) {
+  if (firstStart !== "asked" && Date.now() - firstStart > 7 * 24 * 60 * 60 * 1000) {
     const card = document.createElement("div");
     card.className = "ctp-star-card";
     card.innerHTML = `
       <button aria-label="Close">✕</button>
       <strong>Hey, glad you're still here 👋</strong>
-      <p>Enjoying this alternative?<br>A star helps others find it too! :)</p>
+      <p>Enjoying this theme?<br>A star helps others find it too! :)</p>
       <a href="https://github.com/luisrslz/spicetify-catppuccin" target="_blank">★ Star on GitHub</a>`;
     card.onclick = ({ target }) => {
       if (!target.closest("a, button")) return;
