@@ -14,29 +14,30 @@
   background: var(--spice-main) !important;
 }
 
-/* Optional gradient in the accent color, set by theme.js. Headers show its upper half
-   and the area below them the lower half, so it runs through both. */
+/* Gradient in the accent color, set by theme.js. Headers show its upper half and
+   the area below them the lower half, so it runs through both. */
 :root main div:empty:is([style*="background-color"], [style*="--background-base:"]):not([style*="opacity"]) {
-  background: linear-gradient(var(--ctp-gradient, var(--spice-main)), var(--spice-main)) 0 100% / 100% 200% !important;
+  background: linear-gradient(var(--ctp-gradient, var(--spice-main)), var(--spice-main)) 0 var(--ctp-gradient-y, 0) / 100% var(--ctp-gradient-height, 100%) !important;
 }
 
-:root main [data-testid="entity-header"] > div:empty[style]:not([style*="opacity"]) {
-  background-position: 0 0 !important;
+/* Stays above the area below it, which would cut off the cover shadow */
+:root [data-testid="entity-header"] {
+  --ctp-gradient-height: 200%;
+  z-index: 1;
+}
+
+:root [data-testid="entity-header"] ~ * {
+  --ctp-gradient-height: 200%;
+  --ctp-gradient-y: 100%;
+}
+
+:root [data-testid="entity-header"] > div:empty[style] {
   height: calc(100% + 1px);
-}
-
-:root main .main-home-homeHeader:empty[style]:not([style*="opacity"]) {
-  background-size: 100% !important;
 }
 
 :root main div:empty[style*="--background-base:"]::after,
 :root [data-testid="entity-header"] > div:empty:not([style]) {
   background: none !important;
-}
-
-/* Keep the cover shadow above the area below the header, which would cut it off */
-:root [data-testid="entity-header"] {
-  z-index: 1;
 }
 
 :root .main-entityHeader-shadow {
