@@ -25,7 +25,7 @@
   }
 
   const gradientsKey = "catppuccin-gradients";
-  setGradients(localStorage.getItem(gradientsKey) === "true");
+  setGradients(localStorage.getItem(gradientsKey) !== "false");
 
   // Crying cats shoot out of the card when it is closed
   function cryingCats({ left, top, width }) {
@@ -99,7 +99,7 @@
     toggleLabel.htmlFor = toggle.id = "catppuccin-gradients";
     toggle.removeAttribute("aria-labelledby");
     toggle.disabled = false;
-    toggle.checked = localStorage.getItem(gradientsKey) === "true";
+    toggle.checked = localStorage.getItem(gradientsKey) !== "false";
     toggle.onchange = () => {
       localStorage.setItem(gradientsKey, toggle.checked);
       setGradients(toggle.checked);
