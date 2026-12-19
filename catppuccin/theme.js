@@ -20,6 +20,13 @@
   const storageKey = "catppuccin-accentColor";
   setAccent(localStorage.getItem(storageKey) ?? "none");
 
+  function setGradients(enabled) {
+    style.setProperty("--ctp-gradient", enabled ? "color-mix(in srgb, var(--spice-text) 25%, var(--spice-main))" : "");
+  }
+
+  const gradientsKey = "catppuccin-gradients";
+  setGradients(localStorage.getItem(gradientsKey) === "true");
+
   // Crying cats shoot out of the card when it is closed
   function cryingCats({ left, top, width }) {
     for (let i = 0; i < 24; i++) {
@@ -66,8 +73,8 @@
     document.body.append(card);
   }
 
-  // Copy Spotify's language section, because class names differ between platforms
-  function createSection(original) {
+  // Copy Spotify's language section and a toggle, because class names differ between platforms
+  function createSection(original, toggleRow) {
     const section = original.cloneNode(true);
     const label = section.querySelector("label");
     const select = section.querySelector("select");
@@ -82,14 +89,31 @@
       localStorage.setItem(storageKey, select.value);
       setAccent(select.value);
     };
+
+    const row = toggleRow.cloneNode(true);
+    const toggleLabel = row.querySelector("label");
+    const toggle = row.querySelector("input");
+    toggleLabel.parentElement.replaceChildren(toggleLabel);
+    toggleLabel.textContent = "Enable gradients";
+    toggleLabel.removeAttribute("id");
+    toggleLabel.htmlFor = toggle.id = "catppuccin-gradients";
+    toggle.removeAttribute("aria-labelledby");
+    toggle.disabled = false;
+    toggle.checked = localStorage.getItem(gradientsKey) === "true";
+    toggle.onchange = () => {
+      localStorage.setItem(gradientsKey, toggle.checked);
+      setGradients(toggle.checked);
+    };
+    select.closest("[data-settings-row]").after(row);
     return section;
   }
 
   let section;
   function insertSection(tries = 50) {
     const language = document.getElementById("desktop.settings.selectLanguage")?.closest("[data-settings-row]").parentElement;
-    if (language) {
-      section ??= createSection(language);
+    const toggleRow = document.querySelector("[data-settings-row]:has([type='checkbox'])");
+    if (language && toggleRow) {
+      section ??= createSection(language, toggleRow);
       document.querySelector("[data-settings-row]").parentElement.before(section);
     } else if (tries) setTimeout(insertSection, 100, tries - 1);
   }
