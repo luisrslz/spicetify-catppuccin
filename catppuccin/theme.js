@@ -78,6 +78,9 @@
     const section = original.cloneNode(true);
     const label = section.querySelector("label");
     const select = section.querySelector("select");
+    // Newer settings pages have more rows in this section and a hint next to the label
+    section.querySelectorAll("[data-settings-row]").forEach((row) => row.contains(select) || row.remove());
+    label.parentElement.replaceChildren(label);
     section.querySelector("h2").textContent = "Catppuccin";
     label.textContent = "Choose an accent color";
     label.removeAttribute("id");
