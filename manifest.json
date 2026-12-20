@@ -1,8 +1,8 @@
 [
   {
     "name": "Catppuccin (Unofficial)",
-    "description": "Flat, lightweight Catppuccin theme for current Spotify versions (unofficial)",
-    "preview": "assets/marketplace.webp",
+    "description": "Actively maintained Catppuccin theme with accent colors and gradients (unofficial)",
+    "preview": "assets/marketplace.gif",
     "readme": "README.md",
     "usercss": "catppuccin/user.css",
     "schemes": "catppuccin/color.ini",

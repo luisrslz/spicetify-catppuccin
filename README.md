@@ -1,6 +1,6 @@
 # Catppuccin for Spicetify (Unofficial)
 
-A flat, lightweight [Catppuccin](https://catppuccin.com) theme for current Spotify versions. This project is not affiliated with or endorsed by the Catppuccin organization.
+An actively maintained [Catppuccin](https://catppuccin.com) theme for Spotify with accent colors and gradients. This project is not affiliated with or endorsed by the Catppuccin organization.
 
 [![View on GitHub](https://img.shields.io/badge/View_on_GitHub-cba6f7?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin) [![Report an issue](https://img.shields.io/badge/Report_an_issue-b4befe?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/luisrslz/spicetify-catppuccin/issues/new/choose)
 
