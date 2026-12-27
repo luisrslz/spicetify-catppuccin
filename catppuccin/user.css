@@ -217,8 +217,9 @@
   background-color: oklch(from var(--spice-main) 0 0 0 / clamp(0.05, (0.5 - l) * 1000, 0.3));
 }
 
-:root .main-actionButtons-button > div > svg {
-  color: var(--spice-text);
+/* Dot on the bell */
+:root [data-encore-id="buttonTertiary"] circle[cx="50%"] {
+  fill: var(--spice-text);
 }
 
 /* Spicetify can't theme light parts of the dark theme */
