@@ -203,7 +203,28 @@
   outline-offset: 2px;
 }
 
+/* Announcements */
+:root .encore-announcement-set,
+:root [data-encore-id="buttonPrimary"] > [style*="--background-base"] {
+  --background-base: var(--spice-text) !important;
+  --text-base: var(--spice-main) !important;
+  --text-subdued: var(--spice-main) !important;
+  --essential-base: var(--spice-main) !important;
+}
+
+/* Spotify darkens this card, which looks gray in Latte */
+:root [data-new-layout] {
+  background-color: oklch(from var(--spice-main) 0 0 0 / clamp(0.05, (0.5 - l) * 1000, 0.3));
+}
+
+/* Dot on the bell */
+:root [data-encore-id="buttonTertiary"] circle[cx="50%"] {
+  fill: var(--spice-text);
+}
+
 /* Spicetify can't theme light parts of the dark theme */
+:root .encore-announcement-set,
+:root [data-encore-id="buttonPrimary"] > [style*="--background-base"],
 :root.encore-dark-theme .encore-inverted-light-set {
   --background-highlight: color-mix(in srgb, var(--background-base) 85%, var(--spice-main)) !important;
   --background-press: color-mix(in srgb, var(--background-base) 70%, var(--spice-main)) !important;
