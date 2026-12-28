@@ -203,6 +203,16 @@
   outline-offset: 2px;
 }
 
+/* Second library filter, e.g. "By you", is hard-coded to light gray */
+:root [class*="legacy-chip__inner--secondary"] {
+  color: var(--spice-subtext);
+  background-color: var(--spice-surface0) !important;
+}
+
+:root [class*="legacy-chip__inner--secondary"]:hover {
+  background-color: var(--spice-surface1) !important;
+}
+
 /* Announcements */
 :root .encore-announcement-set,
 :root [data-encore-id="buttonPrimary"] > [style*="--background-base"] {
