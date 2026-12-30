@@ -227,6 +227,12 @@
   background-color: oklch(from var(--spice-main) 0 0 0 / clamp(0.05, (0.5 - l) * 1000, 0.3));
 }
 
+/* Links in messages, e.g. "Change", are hard-coded to green */
+:root .encore-light-theme {
+  --text-bright-accent: var(--text-base) !important;
+  --essential-bright-accent: var(--text-base) !important;
+}
+
 /* Dot on the bell */
 :root [data-encore-id="buttonTertiary"] circle[cx="50%"] {
   fill: var(--spice-text);
