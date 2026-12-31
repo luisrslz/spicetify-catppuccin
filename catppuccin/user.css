@@ -238,7 +238,8 @@
   fill: var(--spice-text);
 }
 
-/* Spicetify can't theme light parts of the dark theme */
+/* Hover colors Spicetify doesn't theme */
+:root .encore-bright-accent-set,
 :root .encore-announcement-set,
 :root [data-encore-id="buttonPrimary"] > [style*="--background-base"],
 :root.encore-dark-theme .encore-inverted-light-set {
